@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.5.0 · 26/12/2026
+Versión 0.6.0 · 26/12/2026
 
 Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
@@ -52,6 +52,10 @@ de fin de curso que deja a todo el mundo con la boca abierta.
 
 ### 1. Easy 3D Printable CNC Drawing Machine — DIY Machines (Lewis)
 
+![Easy CNC Drawing Machine](https://media.printables.com/media/prints/94363/images/969620_2618d0f3-64c3-44a1-96a1-0a9d304a8430/thumbs/cover/1200x630/jpg/large_display_cnc_machine_94363.jpg)
+
+*Foto de DIY Machines (Lewis), CC BY, desde su modelo en Printables.*
+
 El elegido para nuestro montaje. Raíl lineal de 300 mm en un lateral del
 tablero, balsa que se desplaza sobre él y dos varillas Ø8 en voladizo que
 entran y salen por rodamientos lineales; el bolígrafo va fijo en la punta
@@ -65,6 +69,10 @@ homing. Licencia CC BY según la ficha consultada.
   propio para explicar el funcionamiento (ver `micropython_v1/`).
 
 ### 2. Pico Plotter — Kevin McAleer
+
+![2. Pico Plotter](https://www.kevsrobots.com/projects/pico_plotter/assets/cover.jpg)
+
+*Render de Kevin McAleer, desde la página del proyecto.*
 
 Mini plotter cartesiano imprimible en 3D, rediseñado en Fusion 360 a partir
 del Arduino mini CNC plotter de Daz_projects, con finales de carrera y
@@ -85,6 +93,10 @@ pack de 5 motores 17,99 £, Pico 4 £, cables Dupont, microinterruptores y
 
 ### 3. Drawing Robot — henryarnold
 
+![3. Drawing Robot](https://i.ytimg.com/vi/vTD7USqdXJI/maxresdefault.jpg)
+
+*Imagen del vídeo de henryarnold enlazado en su Thingiverse, CC BY.*
+
 Clon imprimible del AxiDraw: cabezal que se extiende más allá de la máquina
 y se puede poner sobre un cuaderno encuadernado. Arduino Uno, CNC Shield,
 GRBL, 2× NEMA 17, varillas M8 y husillo. Área indicada 240×300 mm.
@@ -95,6 +107,10 @@ según ficha espejo; confirmar en Thingiverse antes de redistribuir.
 - Plan B si el uso sobre cuadernos se vuelve prioritario.
 
 ### 4. BrachioGraph — Daniele Procida
+
+![4. BrachioGraph](https://www.brachiograph.art/_images/basic-construction.jpg)
+
+*Foto de Daniele Procida / BrachioGraph, desde su tutorial.*
 
 El plotter más barato posible: dos palitos, tres servos SG90, una pinza de
 la ropa y una Raspberry Pi. Brazo articulado de dos segmentos; el trazo
@@ -107,6 +123,10 @@ tiembla y esa es su gracia. Unos 15 € y una hora de montaje, sin impresora
 
 ### 5. Plotter vertical con Pico — HackSpace magazine
 
+![5. Plotter vertical](https://www.raspberrypi.com/app/uploads/2022/05/finished-800x600.jpg)
+
+*Foto de HackSpace magazine / Raspberry Pi, desde su artículo.*
+
 Góndola con el rotulador colgando de dos cables enrollados en carretes,
 cada uno con un 28BYJ-48 en una esquina superior de un tablero o pared;
 un microservo levanta la punta. Piezas impresas sin soportes. Escala a
@@ -118,6 +138,10 @@ pizarra o pared cambiando la separación de los motores.
 
 ### 6. BurgerBot V2 — Kevin McAleer
 
+![6. BurgerBot V2](https://www.kevsrobots.com/assets/img/blog/burgerbot/burgerbot_v2.jpg)
+
+*Foto de Kevin McAleer, desde su blog.*
+
 Robot tortuga redondo impreso en 3D, Pico W y MicroPython, con soporte
 para Sharpie y comandos tipo LOGO. No mueve el bolígrafo sobre el papel:
 se mueve él. Para enseñar programación de movimiento (avanza, gira) con
@@ -127,6 +151,10 @@ resultado dibujado.
 - Curso: https://www.kevsrobots.com/learn/burgerbot/00_intro.html
 
 ### 7. midTbot ESP32 — Barton Dring (bdring)
+
+![7. midTbot ESP32](https://raw.githubusercontent.com/bdring/midTbot_esp32/master/Docs/images/20190721_091821.jpg)
+
+*Foto de Barton Dring (bdring), desde su repositorio.*
 
 Plotter CoreXY con ESP32 y placa controladora propia, del autor de
 FluidNC: dos motores fijos mueven el cabezal con una sola correa en
@@ -149,6 +177,10 @@ Grbl_ESP32; el autor recomienda hoy FluidNC, con la configuración en
 
 ### 8. AxiDraw / NextDraw — referencia comercial
 
+![8. AxiDraw](https://cdn.evilmadscientist.com/catalog/emskits/axidraw/v3gen3c/imgmed/8@2x.jpg)
+
+*Foto de Evil Mad Scientist, desde su catálogo.*
+
 El patrón con el que se comparan los demás: cabezal extensible, 80
 pasos/mm, repetibilidad mejor que 0,1 mm, extensión de Inkscape. El V3
 recorre 300×218 mm; la gama ha pasado a Bantam Tools como NextDraw.
@@ -161,6 +193,10 @@ Tools, con el mismo recorrido 300×218 mm.
   https://art42.net/print/axidraw-vs-nextdraw/
 
 ### 9. Ductus — Daniel Yordanov (milar111)
+
+![9. Ductus](https://raw.githubusercontent.com/milar111/Ductus/main/docs/img/plotter.jpg)
+
+*Foto de Daniel Yordanov (milar111), desde su repositorio.*
 
 El más distinto del catálogo: no usa una fuente, aprende tu caligrafía.
 Una red de síntesis de escritura a mano (LSTM con atención, tras el
@@ -181,6 +217,10 @@ Handwriting, libre solo para investigación no comercial.
   debate servido sobre falsificar la letra de otro.
 
 ### 10. Arduino mini CNC plotter — DAZ_projects
+
+![10. Arduino mini CNC](https://i.ytimg.com/vi/WtUIBxfddjw/maxresdefault.jpg)
+
+*Imagen del vídeo de DAZ_projects enlazado en su Thingiverse, CC BY.*
 
 El clásico de YouTube (2020) del que desciende el Pico Plotter de
 McAleer: mini cartesiano imprimible con raíles de 200 mm, 7 STL y

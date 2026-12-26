@@ -4,7 +4,7 @@ javacasm: índice a la izquierda, versión en cabecera, tema claro/oscuro
 y botones A-/A+, recordados en el navegador (como la web del curso IA)."""
 import html, re, unicodedata
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 FECHA = "26/12/2026"
 
 def slug(t):
@@ -13,8 +13,10 @@ def slug(t):
 
 def inline(t):
     t = html.escape(t)
+    t = re.sub(r"!\[([^\]]*)\]\((https?://[^)]+)\)", r'<img src="\2" alt="\1" loading="lazy">', t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r'(?<![\w/"])(https?://[^\s<]+)', r'<a href="\1">\1</a>', t)
+    t = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     return t
@@ -88,6 +90,7 @@ a{{color:var(--acento);overflow-wrap:anywhere}}
 .tabla{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:.9rem}}
 th,td{{border:1px solid var(--borde);padding:.45rem .6rem;text-align:left;vertical-align:top}}
 th{{background:var(--tarjeta)}}
+main img{{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--borde)}}
 footer{{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}}
 #indice-btn{{display:none}}
 @media (max-width:760px){{
