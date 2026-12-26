@@ -6,6 +6,8 @@
 - BrachioGraph — Daniele Procida.
 - Plotter vertical con Pico — HackSpace magazine / Raspberry Pi.
 - midTbot ESP32 y FluidNC — Barton Dring (bdring).
+- Ductus — Daniel Yordanov (milar111); modelo tras Alex Graves (2013).
+- Arduino mini CNC plotter — DAZ_projects, CC BY.
 - AxiDraw — Evil Mad Scientist; NextDraw — Bantam Tools.
 - Tutorial del midTbot en español y librería midtbot_draw.py —
   preparados por Jose Antonio Vacas con ayuda de Claude (Anthropic),

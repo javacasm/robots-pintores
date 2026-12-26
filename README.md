@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.1.0 · 26/12/2026
+Versión 0.2.0 · 26/12/2026
 
 Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
@@ -19,6 +19,8 @@ de comprar o redistribuir.
 | Plotter vertical Pico (HackSpace) | Góndola colgante de dos cables | Raspberry Pi Pico | 2× 28BYJ-48 + servo | Pared/pizarra, escalable | Muy bajo | Dibujar en grande en pared o pizarra |
 | BurgerBot V2 (Kevin McAleer) | Tortuga móvil con rotulador | Pico W + MicroPython | 2 ruedas + servo | Suelo/papel grande | Bajo, impreso en 3D | LOGO/turtle: programar el movimiento |
 | midTbot ESP32 (Barton Dring) | CoreXY con placa propia | ESP32 + FluidNC | 2× paso a paso + servo | ~100×100 mm prudente, ajustar | Kit/placa propia, 8 STL | G-code y CoreXY bien hecho |
+| Ductus (Daniel Yordanov) | Cartesiano + red neuronal de caligrafía | ESP32 placa propia + PyTorch en el PC | 2× NEMA 17 + servo | Varillas 500×400 mm | PCB a medida (PCBWay) | IA que aprende tu letra |
+| Arduino mini CNC plotter (DAZ_projects) | Mini cartesiano imprimible | Arduino + GRBL | Paso a paso pequeños | Raíles de 200 mm | Muy bajo, 7 STL CC BY | El clásico de YouTube, origen del Pico Plotter |
 | AxiDraw / NextDraw (Evil Mad Scientist / Bantam) | Comercial, cabezal extensible | Placa propia, extensión de Inkscape | 2× paso a paso + servo | 300×218 mm (V3) | Varios cientos de € | Referencia comercial de precisión |
 
 ## Fichas
@@ -127,14 +129,46 @@ recorre 300×218 mm; la gama ha pasado a Bantam Tools como NextDraw.
 Precio de varios cientos de euros: sirve para enseñar qué se compra con
 ese dinero (precisión, software pulido) frente a los diseños abiertos.
 
+### 9. Ductus — Daniel Yordanov (milar111)
+
+El más distinto del catálogo: no usa una fuente, aprende tu caligrafía.
+Una red de síntesis de escritura a mano (LSTM con atención, tras el
+trabajo de Alex Graves de 2013) genera los vectores del bolígrafo; una
+segunda red lee el resultado y descarta lo ilegible antes de dibujar.
+Para enseñarle tu letra copias frases en una tableta gráfica y entrena
+unas horas con tu tinta. La máquina es un cartesiano con varillas de
+8 mm (500 mm en X, 400 en Y), rodamientos LM8UU, correa GT2, dos
+NEMA 17, servo para el bolígrafo y placa propia con ESP32-WROOM-32E,
+drivers TMC2209 intercambiables y web propia por WiFi. Código, modelo,
+firmware, PCB en KiCad con gerbers y guía de montaje en el repo.
+Ojo a la licencia de los pesos: vienen de la base IAM On-Line
+Handwriting, libre solo para investigación no comercial.
+
+- Repo: https://github.com/milar111/Ductus
+- Proyecto: https://hackaday.io/project/207811-ductus-a-plotter-that-writes-in-your-handwriting
+- Interés didáctico: IA generativa con salida física y verificable, y
+  debate servido sobre falsificar la letra de otro.
+
+### 10. Arduino mini CNC plotter — DAZ_projects
+
+El clásico de YouTube (2020) del que desciende el Pico Plotter de
+McAleer: mini cartesiano imprimible con raíles de 200 mm, 7 STL y
+licencia CC BY, controlado con Arduino y GRBL. Documentación escueta
+—el vídeo manda—, pero con muchos montajes publicados por la comunidad.
+
+- Thingiverse: https://www.thingiverse.com/thing:4579436
+- Interés didáctico: comparar el original con el rediseño de McAleer
+  enseña cómo evoluciona un diseño abierto.
+
+
 ## Cómo seguir el catálogo
 
 - Añadir foto o render verificado de cada uno solo desde la fuente del
   autor, con su crédito; nada de imágenes generadas sin analizar la
   mecánica (norma de la casa desde el 26/12/2026).
-- Candidatos a revisar antes de incluir: Ductus (aprende tu caligrafía,
-  PCB a medida), Pen Plotter CoreXY de Johannes (en curso) y el mini CNC
-  original de Daz_projects, origen del Pico Plotter.
+- Candidato a revisar antes de incluir: Pen Plotter CoreXY de Johannes
+  (en curso). Ductus y el mini CNC de DAZ_projects entraron en la 0.2.0
+  tras revisarlos en su fuente.
 
 ## Licencia y créditos
 
