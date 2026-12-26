@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.4.0 · 26/12/2026
+Versión 0.5.0 · 26/12/2026
 
 Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
