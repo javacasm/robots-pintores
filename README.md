@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.2.0 · 26/12/2026
+Versión 0.3.0 · 26/12/2026
 
 Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
@@ -22,6 +22,31 @@ de comprar o redistribuir.
 | Ductus (Daniel Yordanov) | Cartesiano + red neuronal de caligrafía | ESP32 placa propia + PyTorch en el PC | 2× NEMA 17 + servo | Varillas 500×400 mm | PCB a medida (PCBWay) | IA que aprende tu letra |
 | Arduino mini CNC plotter (DAZ_projects) | Mini cartesiano imprimible | Arduino + GRBL | Paso a paso pequeños | Raíles de 200 mm | Muy bajo, 7 STL CC BY | El clásico de YouTube, origen del Pico Plotter |
 | AxiDraw / NextDraw (Evil Mad Scientist / Bantam) | Comercial, cabezal extensible | Placa propia, extensión de Inkscape | 2× paso a paso + servo | 300×218 mm (V3) | Varios cientos de € | Referencia comercial de precisión |
+
+## Comparativa de características y dificultad
+
+Dificultad estimada por nosotros de 1 (una tarde, sin experiencia) a 5
+(proyecto serio de taller), pensando en montarlo desde cero con
+impresora 3D disponible. Precisión y velocidad son orientativas según
+cada diseño, no medidas nuestras.
+
+| Robot | Impresión 3D | Electrónica | Software | Precisión | Velocidad | Dificultad | Tiempo estimado | Nivel |
+|---|---|---|---|---|---|---|---|---|
+| BrachioGraph | No hace falta | 3 servos a la Pi | Python, listo | Baja, trazo tembloroso | Media | 1/5 | ~1 h | Primaria en adelante |
+| BurgerBot V2 | Carcasa completa | Pico W, motores de ruedas | MicroPython LOGO | Baja, depende del suelo | Lenta | 2/5 | Una tarde | Primaria/secundaria |
+| Plotter vertical HackSpace | Pocas piezas, sin soportes | Pico + 2× ULN2003 + servo | Arduino IDE | Media-baja, geometría de cables | Lenta (28BYJ) | 2/5 | Una tarde | Secundaria |
+| Arduino mini CNC (DAZ) | 7 STL, raíles 200 mm | Arduino + drivers | GRBL + Inkscape | Media-baja | Lenta | 3/5 | Un fin de semana | Secundaria/bachillerato |
+| Pico Plotter (McAleer) | Juego completo mini CNC | Pico + 3× 28BYJ + finales | MicroPython + CNCjs | Media-baja, holgura 28BYJ | Lenta | 3/5 | Un fin de semana | Secundaria/bachillerato |
+| Easy CNC (DIY Machines) | 10 STL, ~200 g | Uno/ESP32 + CNC Shield + TMC2208 | FluidNC/GRBL + vpype | Buena, homing con finales | Rápida (NEMA 17) | 3/5 | Un fin de semana | Bachillerato/FP |
+| Drawing Robot (henryarnold) | Muchas piezas, ~20 h | Uno + CNC Shield + A4988 | GRBL | Buena | Rápida | 4/5 | Varios días | FP/maker avanzado |
+| midTbot ESP32 (Dring) | 8 STL | Placa propia, soldadura SMD posible | FluidNC, config.yaml | Buena, CoreXY | Rápida | 4/5 | Varios días | FP/maker avanzado |
+| Ductus (Yordanov) | 10 STL, varillas 500×400 | PCB propia a encargar, TMC2209 | PyTorch + firmware ESP32 | Buena, y letra «humana» | Rápida | 5/5 | Semanas, con entrenamiento | Universidad/investigación |
+| AxiDraw/NextDraw | Ninguna, viene montado | Cerrada | Extensión de Inkscape | Muy buena, <0,1 mm | Muy rápida | 1/5 usar, — montar | Listo al abrir la caja | Profesional |
+
+Lectura rápida: para empezar en aula, BrachioGraph o BurgerBot; para
+aprender G-code barato, Pico Plotter o el mini CNC de DAZ; para una
+máquina A4 seria de taller, el de DIY Machines; y Ductus es el proyecto
+de fin de curso que deja a todo el mundo con la boca abierta.
 
 ## Fichas
 
