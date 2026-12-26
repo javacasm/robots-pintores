@@ -1,0 +1,149 @@
+# ✏️ Catálogo de robots pintores y escribientes
+
+Versión 0.1.0 · 26/12/2026
+
+Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
+escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
+uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar.
+Precios y licencias según la fuente citada en cada ficha; confirmar antes
+de comprar o redistribuir.
+
+## Resumen
+
+| Robot | Tipo | Cerebro | Motores | Área | Coste orientativo | Ideal para |
+|---|---|---|---|---|---|---|
+| Easy CNC Drawing Machine (DIY Machines) | Cartesiano en voladizo sobre tablero | Arduino Uno → en nuestro caso ESP32 D1 R32 | 2× NEMA 17 + servo | 225×250 mm | ~75 £ en componentes (autor, sin tablero) | El nuestro: A4, G-code, homing |
+| Pico Plotter (Kevin McAleer) | Mini CNC cartesiano de sobremesa | Raspberry Pi Pico + MicroPython | 3× 28BYJ-48 | Pequeña, tipo mini CNC | BOM del autor ~42 £ en packs | Aprender MicroPython y G-code barato |
+| Drawing Robot (henryarnold) | Clon AxiDraw imprimible | Arduino Uno + CNC Shield | 2× NEMA 17 + servo | 240×300 mm | 75–100 USD (fuentes antiguas) | Escribir sobre cuadernos y libros |
+| BrachioGraph (Daniele Procida) | Brazo de 2 servos | Raspberry Pi (Zero basta) | 3× servos SG90 | ~15 cm, trazo tembloroso | ~15 € | El más barato: una hora, palitos y pegamento |
+| Plotter vertical Pico (HackSpace) | Góndola colgante de dos cables | Raspberry Pi Pico | 2× 28BYJ-48 + servo | Pared/pizarra, escalable | Muy bajo | Dibujar en grande en pared o pizarra |
+| BurgerBot V2 (Kevin McAleer) | Tortuga móvil con rotulador | Pico W + MicroPython | 2 ruedas + servo | Suelo/papel grande | Bajo, impreso en 3D | LOGO/turtle: programar el movimiento |
+| midTbot ESP32 (Barton Dring) | CoreXY con placa propia | ESP32 + FluidNC | 2× paso a paso + servo | ~100×100 mm prudente, ajustar | Kit/placa propia, 8 STL | G-code y CoreXY bien hecho |
+| AxiDraw / NextDraw (Evil Mad Scientist / Bantam) | Comercial, cabezal extensible | Placa propia, extensión de Inkscape | 2× paso a paso + servo | 300×218 mm (V3) | Varios cientos de € | Referencia comercial de precisión |
+
+## Fichas
+
+### 1. Easy 3D Printable CNC Drawing Machine — DIY Machines (Lewis)
+
+El elegido para nuestro montaje. Raíl lineal de 300 mm en un lateral del
+tablero, balsa que se desplaza sobre él y dos varillas Ø8 en voladizo que
+entran y salen por rodamientos lineales; el bolígrafo va fijo en la punta
+y un microservo lo sube y baja. 10 piezas impresas, finales de carrera y
+homing. Licencia CC BY según la ficha consultada.
+
+- STL: https://www.printables.com/model/94363-easy-3d-printable-cnc-drawing-machine-draw-on-cake
+- Guía: https://www.hackster.io/diy-machines/simple-3d-printable-arduino-cnc-drawing-machine-89e405
+- Firmware/config del autor: https://github.com/DIY-Machines/CNC-DrawingMachine
+- En casa: ESP32 D1 R32 + FluidNC para uso normal y firmware MicroPython
+  propio para explicar el funcionamiento (ver `micropython_v1/`).
+
+### 2. Pico Plotter — Kevin McAleer
+
+Mini plotter cartesiano imprimible en 3D, rediseñado en Fusion 360 a partir
+del Arduino mini CNC plotter de Daz_projects, con finales de carrera y
+portabolígrafos robusto pensado para Sharpies. Cerebro Raspberry Pi Pico
+con MicroPython: tres ficheros (`stepper.py`, `main.py`,
+`gcode-interpreter.py`) que reciben G-code, pensado para enviarlo desde
+CNCjs. Motores 28BYJ-48 baratos con sus placas ULN2003. BOM del autor:
+pack de 5 motores 17,99 £, Pico 4 £, cables Dupont, microinterruptores y
+«servo helper», unos 42 £ en packs (sobra material para más unidades).
+
+- Proyecto: https://wp.kevsrobots.com/projects/pico_plotter/index.html
+- Código: repo `pico_plotter` en https://github.com/kevinmcaleer
+- Vídeos: «Raspberry Pi Pico Plotter» partes 1 y 2 en su canal.
+- Interés didáctico: es el espejo en Pico de nuestro firmware MicroPython,
+  pero recibiendo G-code de verdad; perfecto para comparar enfoques en clase.
+- A vigilar: los 28BYJ-48 son lentos y con holgura de engranajes; precisión
+  y velocidad muy por debajo de los NEMA 17 del DIY Machines.
+
+### 3. Drawing Robot — henryarnold
+
+Clon imprimible del AxiDraw: cabezal que se extiende más allá de la máquina
+y se puede poner sobre un cuaderno encuadernado. Arduino Uno, CNC Shield,
+GRBL, 2× NEMA 17, varillas M8 y husillo. Área indicada 240×300 mm.
+Impresión larga (~20 h según la guía) y rellenos altos. Licencia CC BY
+según ficha espejo; confirmar en Thingiverse antes de redistribuir.
+
+- Thingiverse: https://www.thingiverse.com/thing:2349232
+- Plan B si el uso sobre cuadernos se vuelve prioritario.
+
+### 4. BrachioGraph — Daniele Procida
+
+El plotter más barato posible: dos palitos, tres servos SG90, una pinza de
+la ropa y una Raspberry Pi. Brazo articulado de dos segmentos; el trazo
+tiembla y esa es su gracia. Unos 15 € y una hora de montaje, sin impresora
+3D. Software en Python con vectorización de imágenes.
+
+- Web y documentación: https://www.brachiograph.art/
+- Interés didáctico: cinemática inversa de 2 articulaciones explicada con
+  las manos; ideal como primer robot escribiente en aula.
+
+### 5. Plotter vertical con Pico — HackSpace magazine
+
+Góndola con el rotulador colgando de dos cables enrollados en carretes,
+cada uno con un 28BYJ-48 en una esquina superior de un tablero o pared;
+un microservo levanta la punta. Piezas impresas sin soportes. Escala a
+pizarra o pared cambiando la separación de los motores.
+
+- Artículo: https://www.raspberrypi.com/news/make-a-raspberry-pi-pico-pen-plotter/
+- Interés didáctico: geometría de cables (la posición sale de dos
+  longitudes), muy visual para trigonometría.
+
+### 6. BurgerBot V2 — Kevin McAleer
+
+Robot tortuga redondo impreso en 3D, Pico W y MicroPython, con soporte
+para Sharpie y comandos tipo LOGO. No mueve el bolígrafo sobre el papel:
+se mueve él. Para enseñar programación de movimiento (avanza, gira) con
+resultado dibujado.
+
+- Proyecto en https://wp.kevsrobots.com/projects/ (buscar BurgerBot).
+
+### 7. midTbot ESP32 — Barton Dring (bdring)
+
+Plotter CoreXY con ESP32 y placa controladora propia, del autor de
+FluidNC: dos motores fijos mueven el cabezal con una sola correa en
+configuración CoreXY, servo para subir y bajar el lápiz, 8 piezas
+impresas y flujo de trabajo por G-code. La wiki histórica habla de
+Grbl_ESP32; el autor recomienda hoy FluidNC, con la configuración en
+`config.yaml` en vez de los comandos `$` antiguos.
+
+- Repositorio: https://github.com/bdring/midTbot_esp32
+- Interés didáctico: la cinemática CoreXY explicada en una máquina
+  pequeña y el salto de Grbl_ESP32 a FluidNC en el mismo proyecto.
+- Aportación propia enlazada: tutorial de montaje en español preparado
+  con Claude a partir del repositorio y su wiki, con apéndice de
+  sustitutos imprimibles y librería MicroPython `midtbot_draw.py` para
+  generar G-code de figuras y texto (fuente de trazo propia, con ñ y
+  tildes), por archivo o por Telnet/WiFi con un segundo ESP32:
+  https://claude.ai/share/0d3631ee-e6c4-4fd5-9c3e-a26514dd609b
+  Ojo: lo nuevo está probado solo en simulación, no en un midTbot real,
+  y el área de 100×100 mm de la librería es un valor prudente a ajustar.
+
+### 8. AxiDraw / NextDraw — referencia comercial
+
+El patrón con el que se comparan los demás: cabezal extensible, 80
+pasos/mm, repetibilidad mejor que 0,1 mm, extensión de Inkscape. El V3
+recorre 300×218 mm; la gama ha pasado a Bantam Tools como NextDraw.
+Precio de varios cientos de euros: sirve para enseñar qué se compra con
+ese dinero (precisión, software pulido) frente a los diseños abiertos.
+
+## Cómo seguir el catálogo
+
+- Añadir foto o render verificado de cada uno solo desde la fuente del
+  autor, con su crédito; nada de imágenes generadas sin analizar la
+  mecánica (norma de la casa desde el 26/12/2026).
+- Candidatos a revisar antes de incluir: Ductus (aprende tu caligrafía,
+  PCB a medida), Pen Plotter CoreXY de Johannes (en curso) y el mini CNC
+  original de Daz_projects, origen del Pico Plotter.
+
+## Licencia y créditos
+
+El texto de este catálogo es de Jose Antonio Vacas (@javacasm) y se
+publica con licencia CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/deed.es
+
+Cada robot es obra de su creador, citado en su ficha con enlace a la
+fuente original, y conserva su propia licencia. Este catálogo no
+redistribuye STL, código ni fotos de los proyectos: enlaza a donde sus
+autores los publican. Si eres autor de uno de ellos y quieres corregir
+tu ficha o retirarla, abre un issue.
