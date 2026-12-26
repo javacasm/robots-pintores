@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.3.0 · 26/12/2026
+Versión 0.4.0 · 26/12/2026
 
 Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
@@ -123,7 +123,8 @@ para Sharpie y comandos tipo LOGO. No mueve el bolígrafo sobre el papel:
 se mueve él. Para enseñar programación de movimiento (avanza, gira) con
 resultado dibujado.
 
-- Proyecto en https://wp.kevsrobots.com/projects/ (buscar BurgerBot).
+- Proyecto: https://www.kevsrobots.com/blog/burgerbot_v2.html
+- Curso: https://www.kevsrobots.com/learn/burgerbot/00_intro.html
 
 ### 7. midTbot ESP32 — Barton Dring (bdring)
 
@@ -153,6 +154,11 @@ pasos/mm, repetibilidad mejor que 0,1 mm, extensión de Inkscape. El V3
 recorre 300×218 mm; la gama ha pasado a Bantam Tools como NextDraw.
 Precio de varios cientos de euros: sirve para enseñar qué se compra con
 ese dinero (precisión, software pulido) frente a los diseños abiertos.
+El AxiDraw ya no se fabrica; su sucesor es el NextDraw 8511 de Bantam
+Tools, con el mismo recorrido 300×218 mm.
+
+- Comparativa AxiDraw/NextDraw con precios y estado a 22/12/2026:
+  https://art42.net/print/axidraw-vs-nextdraw/
 
 ### 9. Ductus — Daniel Yordanov (milar111)
 
