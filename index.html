@@ -37,7 +37,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Índice">☰</button>
 <span class="titulo">✏️🤖 Robots pintores</span>
-<span class="version">v0.6.0</span>
+<span class="version">v0.7.0</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="tema" aria-label="Cambiar tema">🌙</button>
@@ -56,13 +56,14 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <a class="n3" href="#8-axidraw-nextdraw-referencia-comercial">8. AxiDraw / NextDraw — referencia comercial</a>
 <a class="n3" href="#9-ductus-daniel-yordanov-milar111">9. Ductus — Daniel Yordanov (milar111)</a>
 <a class="n3" href="#10-arduino-mini-cnc-plotter-daz-projects">10. Arduino mini CNC plotter — DAZ_projects</a>
+<a class="n3" href="#11-scarab-unnecessary-engineering">11. Scarab — unnecessary_engineering</a>
 <a class="n2" href="#como-seguir-el-catalogo">Cómo seguir el catálogo</a>
 <a class="n2" href="#licencia-y-creditos">Licencia y créditos</a></nav>
 <main>
 <h1>Catálogo de robots pintores y escribientes</h1>
 <p>Diez diseños que dibujan o escriben con bolígrafo, con crédito y enlace a cada creador.
 <a href="https://github.com/javacasm/robots-pintores">Repositorio en GitHub</a></p>
-<p>Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar. Precios y licencias según la fuente citada en cada ficha; confirmar antes de comprar o redistribuir.</p>
+<p>Fecha: 27/12/2026. Pequeño catálogo de diseños de robots que dibujan o escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar. Precios y licencias según la fuente citada en cada ficha; confirmar antes de comprar o redistribuir.</p>
 <h2 id="resumen">Resumen</h2>
 <div class="tabla"><table>
 <tr><th>Robot</th><th>Tipo</th><th>Cerebro</th><th>Motores</th><th>Área</th><th>Coste orientativo</th><th>Ideal para</th></tr>
@@ -76,6 +77,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <tr><td>Ductus (Daniel Yordanov)</td><td>Cartesiano + red neuronal de caligrafía</td><td>ESP32 placa propia + PyTorch en el PC</td><td>2× NEMA 17 + servo</td><td>Varillas 500×400 mm</td><td>PCB a medida (PCBWay)</td><td>IA que aprende tu letra</td></tr>
 <tr><td>Arduino mini CNC plotter (DAZ_projects)</td><td>Mini cartesiano imprimible</td><td>Arduino + GRBL</td><td>Paso a paso pequeños</td><td>Raíles de 200 mm</td><td>Muy bajo, 7 STL CC BY</td><td>El clásico de YouTube, origen del Pico Plotter</td></tr>
 <tr><td>AxiDraw / NextDraw (Evil Mad Scientist / Bantam)</td><td>Comercial, cabezal extensible</td><td>Placa propia, extensión de Inkscape</td><td>2× paso a paso + servo</td><td>300×218 mm (V3)</td><td>Varios cientos de €</td><td>Referencia comercial de precisión</td></tr>
+<tr><td>Scarab (unnecessary_engineering)</td><td>Brazo SCARA impreso en 3D</td><td>Arduino + PC/navegador (cinemática inversa en el PC)</td><td>Paso a paso, reducción 1:8 + electroimán</td><td>Sobremesa, no publicado</td><td>Sin precio: Kickstarter en pre-lanzamiento</td><td>SCARA que dibuja, clasifica y juega</td></tr>
 </table></div>
 <h2 id="comparativa-de-caracteristicas-y-dificultad">Comparativa de características y dificultad</h2>
 <p>Dificultad estimada por nosotros de 1 (una tarde, sin experiencia) a 5 (proyecto serio de taller), pensando en montarlo desde cero con impresora 3D disponible. Precisión y velocidad son orientativas según cada diseño, no medidas nuestras.</p>
@@ -89,6 +91,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <tr><td>Easy CNC (DIY Machines)</td><td>10 STL, ~200 g</td><td>Uno/ESP32 + CNC Shield + TMC2208</td><td>FluidNC/GRBL + vpype</td><td>Buena, homing con finales</td><td>Rápida (NEMA 17)</td><td>3/5</td><td>Un fin de semana</td><td>Bachillerato/FP</td></tr>
 <tr><td>Drawing Robot (henryarnold)</td><td>Muchas piezas, ~20 h</td><td>Uno + CNC Shield + A4988</td><td>GRBL</td><td>Buena</td><td>Rápida</td><td>4/5</td><td>Varios días</td><td>FP/maker avanzado</td></tr>
 <tr><td>midTbot ESP32 (Dring)</td><td>8 STL</td><td>Placa propia, soldadura SMD posible</td><td>FluidNC, config.yaml</td><td>Buena, CoreXY</td><td>Rápida</td><td>4/5</td><td>Varios días</td><td>FP/maker avanzado</td></tr>
+<tr><td>Scarab (unnecessary_engineering)</td><td>Juego completo, aún sin publicar</td><td>Arduino + paso a paso</td><td>Cinemática inversa en PC/navegador, ángulos por USB</td><td>Media, homing manual de momento</td><td>Lenta (reducción 1:8)</td><td>4/5 (estimada, si hay guía)</td><td>Varios días (estimado)</td><td>FP/maker avanzado</td></tr>
 <tr><td>Ductus (Yordanov)</td><td>10 STL, varillas 500×400</td><td>PCB propia a encargar, TMC2209</td><td>PyTorch + firmware ESP32</td><td>Buena, y letra «humana»</td><td>Rápida</td><td>5/5</td><td>Semanas, con entrenamiento</td><td>Universidad/investigación</td></tr>
 <tr><td>AxiDraw/NextDraw</td><td>Ninguna, viene montado</td><td>Cerrada</td><td>Extensión de Inkscape</td><td>Muy buena, &lt;0,1 mm</td><td>Muy rápida</td><td>1/5 usar, — montar</td><td>Listo al abrir la caja</td><td>Profesional</td></tr>
 </table></div>
@@ -180,16 +183,26 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <li>Thingiverse: <a href="https://www.thingiverse.com/thing:4579436">https://www.thingiverse.com/thing:4579436</a></li>
 <li>Interés didáctico: comparar el original con el rediseño de McAleer enseña cómo evoluciona un diseño abierto.</li>
 </ul>
+<h3 id="11-scarab-unnecessary-engineering">11. Scarab — unnecessary_engineering</h3>
+<p>Brazo SCARA de sobremesa impreso en 3D que, además de dibujar, coge piezas con un electroimán y juega al tres en raya. Arduino y motores paso a paso con reducción por engranajes 1:8; la cinemática inversa se resuelve en el PC (la campaña promete control desde el navegador) y el firmware solo recibe los ángulos por USB: nada de GRBL. Nació como SCARA paralelo de 5 barras con una goma en el codo contra el backlash y ha pasado a SCARA serie. De momento es un prototipo en pre-lanzamiento en Kickstarter: sin STL, código ni precio publicados, y con el homing aún manual según el propio autor. A vigilar: si la campaña entrega ficheros y guía, será el SCARA paso a paso del catálogo. Sin imagen de momento: la única foto es de Instagram, cuya CDN caduca, y Kickstarter bloquea el enlace directo; se añadirá la portada de la campaña cuando se lance, con crédito al autor.</p>
+<ul>
+<li>Kickstarter (pre-lanzamiento): <a href="https://www.kickstarter.com/projects/sc96/scarab-3d-printable-arduino-scara-robot-arm-diy">https://www.kickstarter.com/projects/sc96/scarab-3d-printable-arduino-scara-robot-arm-diy</a></li>
+<li>Escribiendo «scarab»: <a href="https://www.instagram.com/reel/DhaOFRTICpD/">https://www.instagram.com/reel/DhaOFRTICpD/</a></li>
+<li>Tres en raya: <a href="https://www.instagram.com/reel/DhVTQv_qeTH/">https://www.instagram.com/reel/DhVTQv_qeTH/</a></li>
+<li>Pick-and-place: <a href="https://www.instagram.com/reel/DhTgrwDqGsc/">https://www.instagram.com/reel/DhTgrwDqGsc/</a></li>
+<li>Interés didáctico: cinemática inversa con paso a paso (el BrachioGraph es con servos), engranajes y backlash, y arquitectura «el PC piensa, el Arduino ejecuta»; y no solo dibuja: también manipula piezas.</li>
+</ul>
 <h2 id="como-seguir-el-catalogo">Cómo seguir el catálogo</h2>
 <ul>
 <li>Añadir foto o render verificado de cada uno solo desde la fuente del autor, con su crédito; nada de imágenes generadas sin analizar la mecánica (norma de la casa desde el 26/12/2026).</li>
 <li>Candidato a revisar antes de incluir: Pen Plotter CoreXY de Johannes (en curso). Ductus y el mini CNC de DAZ_projects entraron en la 0.2.0 tras revisarlos en su fuente.</li>
+<li>Revisar Scarab cuando lance su campaña de Kickstarter: precio, ficheros publicados e imagen enlazable desde su fuente.</li>
 </ul>
 <h2 id="licencia-y-creditos">Licencia y créditos</h2>
 <p>El texto de este catálogo es de Jose Antonio Vacas (@javacasm) y se publica con licencia CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">https://creativecommons.org/licenses/by-sa/4.0/deed.es</a></p>
 <p>Cada robot es obra de su creador, citado en su ficha con enlace a la fuente original, y conserva su propia licencia. Este catálogo no redistribuye STL, código ni fotos de los proyectos: enlaza a donde sus autores los publican. Si eres autor de uno de ellos y quieres corregir tu ficha o retirarla, abre un issue.</p>
 </main></div>
-<footer>Texto de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0 · v0.6.0 · 26/12/2026.
+<footer>Texto de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0 · v0.7.0 · 26/12/2026.
 Cada robot conserva la licencia de su creador.</footer>
 <script>
 const raiz=document.documentElement;

@@ -1,8 +1,8 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.6.0 · 26/12/2026
+Versión 0.7.0 · 27/12/2026
 
-Fecha: 26/12/2026. Pequeño catálogo de diseños de robots que dibujan o
+Fecha: 27/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
 uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar.
 Precios y licencias según la fuente citada en cada ficha; confirmar antes
@@ -22,6 +22,7 @@ de comprar o redistribuir.
 | Ductus (Daniel Yordanov) | Cartesiano + red neuronal de caligrafía | ESP32 placa propia + PyTorch en el PC | 2× NEMA 17 + servo | Varillas 500×400 mm | PCB a medida (PCBWay) | IA que aprende tu letra |
 | Arduino mini CNC plotter (DAZ_projects) | Mini cartesiano imprimible | Arduino + GRBL | Paso a paso pequeños | Raíles de 200 mm | Muy bajo, 7 STL CC BY | El clásico de YouTube, origen del Pico Plotter |
 | AxiDraw / NextDraw (Evil Mad Scientist / Bantam) | Comercial, cabezal extensible | Placa propia, extensión de Inkscape | 2× paso a paso + servo | 300×218 mm (V3) | Varios cientos de € | Referencia comercial de precisión |
+| Scarab (unnecessary_engineering) | Brazo SCARA impreso en 3D | Arduino + PC/navegador (cinemática inversa en el PC) | Paso a paso, reducción 1:8 + electroimán | Sobremesa, no publicado | Sin precio: Kickstarter en pre-lanzamiento | SCARA que dibuja, clasifica y juega |
 
 ## Comparativa de características y dificultad
 
@@ -40,6 +41,7 @@ cada diseño, no medidas nuestras.
 | Easy CNC (DIY Machines) | 10 STL, ~200 g | Uno/ESP32 + CNC Shield + TMC2208 | FluidNC/GRBL + vpype | Buena, homing con finales | Rápida (NEMA 17) | 3/5 | Un fin de semana | Bachillerato/FP |
 | Drawing Robot (henryarnold) | Muchas piezas, ~20 h | Uno + CNC Shield + A4988 | GRBL | Buena | Rápida | 4/5 | Varios días | FP/maker avanzado |
 | midTbot ESP32 (Dring) | 8 STL | Placa propia, soldadura SMD posible | FluidNC, config.yaml | Buena, CoreXY | Rápida | 4/5 | Varios días | FP/maker avanzado |
+| Scarab (unnecessary_engineering) | Juego completo, aún sin publicar | Arduino + paso a paso | Cinemática inversa en PC/navegador, ángulos por USB | Media, homing manual de momento | Lenta (reducción 1:8) | 4/5 (estimada, si hay guía) | Varios días (estimado) | FP/maker avanzado |
 | Ductus (Yordanov) | 10 STL, varillas 500×400 | PCB propia a encargar, TMC2209 | PyTorch + firmware ESP32 | Buena, y letra «humana» | Rápida | 5/5 | Semanas, con entrenamiento | Universidad/investigación |
 | AxiDraw/NextDraw | Ninguna, viene montado | Cerrada | Extensión de Inkscape | Muy buena, <0,1 mm | Muy rápida | 1/5 usar, — montar | Listo al abrir la caja | Profesional |
 
@@ -232,6 +234,30 @@ licencia CC BY, controlado con Arduino y GRBL. Documentación escueta
   enseña cómo evoluciona un diseño abierto.
 
 
+### 11. Scarab — unnecessary_engineering
+
+Brazo SCARA de sobremesa impreso en 3D que, además de dibujar, coge
+piezas con un electroimán y juega al tres en raya. Arduino y motores
+paso a paso con reducción por engranajes 1:8; la cinemática inversa se
+resuelve en el PC (la campaña promete control desde el navegador) y el
+firmware solo recibe los ángulos por USB: nada de GRBL. Nació como
+SCARA paralelo de 5 barras con una goma en el codo contra el backlash y
+ha pasado a SCARA serie. De momento es un prototipo en pre-lanzamiento
+en Kickstarter: sin STL, código ni precio publicados, y con el homing
+aún manual según el propio autor. A vigilar: si la campaña entrega
+ficheros y guía, será el SCARA paso a paso del catálogo. Sin imagen de
+momento: la única foto es de Instagram, cuya CDN caduca, y Kickstarter
+bloquea el enlace directo; se añadirá la portada de la campaña cuando
+se lance, con crédito al autor.
+
+- Kickstarter (pre-lanzamiento): https://www.kickstarter.com/projects/sc96/scarab-3d-printable-arduino-scara-robot-arm-diy
+- Escribiendo «scarab»: https://www.instagram.com/reel/DhaOFRTICpD/
+- Tres en raya: https://www.instagram.com/reel/DhVTQv_qeTH/
+- Pick-and-place: https://www.instagram.com/reel/DhTgrwDqGsc/
+- Interés didáctico: cinemática inversa con paso a paso (el BrachioGraph
+  es con servos), engranajes y backlash, y arquitectura «el PC piensa,
+  el Arduino ejecuta»; y no solo dibuja: también manipula piezas.
+
 ## Cómo seguir el catálogo
 
 - Añadir foto o render verificado de cada uno solo desde la fuente del
@@ -240,6 +266,8 @@ licencia CC BY, controlado con Arduino y GRBL. Documentación escueta
 - Candidato a revisar antes de incluir: Pen Plotter CoreXY de Johannes
   (en curso). Ductus y el mini CNC de DAZ_projects entraron en la 0.2.0
   tras revisarlos en su fuente.
+- Revisar Scarab cuando lance su campaña de Kickstarter: precio,
+  ficheros publicados e imagen enlazable desde su fuente.
 
 ## Licencia y créditos
 
