@@ -1,6 +1,6 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.7.0 · 27/12/2026
+Versión 0.7.1 · 27/12/2026
 
 Fecha: 27/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
@@ -236,6 +236,11 @@ licencia CC BY, controlado con Arduino y GRBL. Documentación escueta
 
 ### 11. Scarab — unnecessary_engineering
 
+![Scarab escribiendo](imagenes/scarab.jpg)
+
+*Captura del reel de unnecessary_engineering en Instagram, con su
+crédito; enlace al vídeo original en la ficha.*
+
 Brazo SCARA de sobremesa impreso en 3D que, además de dibujar, coge
 piezas con un electroimán y juega al tres en raya. Arduino y motores
 paso a paso con reducción por engranajes 1:8; la cinemática inversa se
@@ -245,10 +250,11 @@ SCARA paralelo de 5 barras con una goma en el codo contra el backlash y
 ha pasado a SCARA serie. De momento es un prototipo en pre-lanzamiento
 en Kickstarter: sin STL, código ni precio publicados, y con el homing
 aún manual según el propio autor. A vigilar: si la campaña entrega
-ficheros y guía, será el SCARA paso a paso del catálogo. Sin imagen de
-momento: la única foto es de Instagram, cuya CDN caduca, y Kickstarter
-bloquea el enlace directo; se añadirá la portada de la campaña cuando
-se lance, con crédito al autor.
+ficheros y guía, será el SCARA paso a paso del catálogo. Interesa
+sobre todo como muestra de una geometría distinta a la cartesiana: en
+la captura se ven la base giratoria, el engranaje grande de la
+articulación, el brazo en voladizo y un microservo azul junto al
+portarrotulador, que presumiblemente sube y baja la punta.
 
 - Kickstarter (pre-lanzamiento): https://www.kickstarter.com/projects/sc96/scarab-3d-printable-arduino-scara-robot-arm-diy
 - Escribiendo «scarab»: https://www.instagram.com/reel/DhaOFRTICpD/
@@ -266,8 +272,8 @@ se lance, con crédito al autor.
 - Candidato a revisar antes de incluir: Pen Plotter CoreXY de Johannes
   (en curso). Ductus y el mini CNC de DAZ_projects entraron en la 0.2.0
   tras revisarlos en su fuente.
-- Revisar Scarab cuando lance su campaña de Kickstarter: precio,
-  ficheros publicados e imagen enlazable desde su fuente.
+- Scarab entra como muestra de geometría SCARA; no se sigue su campaña
+  de Kickstarter.
 
 ## Licencia y créditos
 
