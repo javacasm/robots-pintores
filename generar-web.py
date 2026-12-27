@@ -4,7 +4,7 @@ javacasm: índice a la izquierda, versión en cabecera, tema claro/oscuro
 y botones A-/A+, recordados en el navegador (como la web del curso IA)."""
 import html, re, unicodedata, base64, pathlib
 
-VERSION = "0.7.1"
+VERSION = "0.7.2"
 FECHA = "26/12/2026"
 
 def slug(t):
@@ -17,8 +17,7 @@ def inline(t):
     def _local(m):
         p = pathlib.Path(m.group(2))
         if p.exists():
-            b64 = base64.b64encode(p.read_bytes()).decode()
-            return f'<img src="data:image/jpeg;base64,{b64}" alt="{m.group(1)}" loading="lazy">'
+            return f'<img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy">'
         return m.group(0)
     t = re.sub(r"!\[([^\]]*)\]\((imagenes/[^)]+)\)", _local, t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', t)
