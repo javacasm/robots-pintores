@@ -10,6 +10,7 @@
 - Arduino mini CNC plotter — DAZ_projects, CC BY.
 - AxiDraw — Evil Mad Scientist; NextDraw — Bantam Tools.
 - Scarab — unnecessary_engineering.
+- Portabolígrafos para Prusa MK3S — Reven; flujo vpype — Brian Low.
 - Tutorial del midTbot en español y librería midtbot_draw.py —
   preparados por Jose Antonio Vacas con ayuda de Claude (Anthropic),
   a partir del repositorio y la wiki de Barton Dring.

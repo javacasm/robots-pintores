@@ -4,7 +4,7 @@ javacasm: índice a la izquierda, versión en cabecera, tema claro/oscuro
 y botones A-/A+, recordados en el navegador (como la web del curso IA)."""
 import html, re, unicodedata, base64, pathlib
 
-VERSION = "0.7.2"
+VERSION = "0.8.0"
 FECHA = "26/12/2026"
 
 def slug(t):

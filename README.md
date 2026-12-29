@@ -1,8 +1,8 @@
 # ✏️ Catálogo de robots pintores y escribientes
 
-Versión 0.7.2 · 27/12/2026
+Versión 0.8.0 · 29/12/2026
 
-Fecha: 27/12/2026. Pequeño catálogo de diseños de robots que dibujan o
+Fecha: 29/12/2026. Pequeño catálogo de diseños de robots que dibujan o
 escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada
 uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar.
 Precios y licencias según la fuente citada en cada ficha; confirmar antes
@@ -23,6 +23,7 @@ de comprar o redistribuir.
 | Arduino mini CNC plotter (DAZ_projects) | Mini cartesiano imprimible | Arduino + GRBL | Paso a paso pequeños | Raíles de 200 mm | Muy bajo, 7 STL CC BY | El clásico de YouTube, origen del Pico Plotter |
 | AxiDraw / NextDraw (Evil Mad Scientist / Bantam) | Comercial, cabezal extensible | Placa propia, extensión de Inkscape | 2× paso a paso + servo | 300×218 mm (V3) | Varios cientos de € | Referencia comercial de precisión |
 | Scarab (unnecessary_engineering) | Brazo SCARA impreso en 3D | Arduino + PC/navegador (cinemática inversa en el PC) | Paso a paso, reducción 1:8 + electroimán | Sobremesa, no publicado | Sin precio: Kickstarter en pre-lanzamiento | SCARA que dibuja, clasifica y juega |
+| Impresora i3 convertida (Reven / Brian Low) | Portabolígrafos en una i3 | La electrónica de la impresora (Marlin) | Los de la impresora, Z-lift sin servo | ~207×172 mm en MK3S; ~200×290 en Hephestos XL | Solo imprimir el soporte | Reutilizar una i3 jubilada o sin extrusor |
 
 ## Comparativa de características y dificultad
 
@@ -35,6 +36,7 @@ cada diseño, no medidas nuestras.
 |---|---|---|---|---|---|---|---|---|
 | BrachioGraph | No hace falta | 3 servos a la Pi | Python, listo | Baja, trazo tembloroso | Media | 1/5 | ~1 h | Primaria en adelante |
 | BurgerBot V2 | Carcasa completa | Pico W, motores de ruedas | MicroPython LOGO | Baja, depende del suelo | Lenta | 2/5 | Una tarde | Primaria/secundaria |
+| Impresora i3 convertida | Solo el portabolígrafos | La de la impresora | vpype + vpype-gcode, Z-lift | Buena, la de la impresora | Media (eje Z lento al subir/bajar) | 2/5 | Una tarde | Secundaria en adelante |
 | Plotter vertical HackSpace | Pocas piezas, sin soportes | Pico + 2× ULN2003 + servo | Arduino IDE | Media-baja, geometría de cables | Lenta (28BYJ) | 2/5 | Una tarde | Secundaria |
 | Arduino mini CNC (DAZ) | 7 STL, raíles 200 mm | Arduino + drivers | GRBL + Inkscape | Media-baja | Lenta | 3/5 | Un fin de semana | Secundaria/bachillerato |
 | Pico Plotter (McAleer) | Juego completo mini CNC | Pico + 3× 28BYJ + finales | MicroPython + CNCjs | Media-baja, holgura 28BYJ | Lenta | 3/5 | Un fin de semana | Secundaria/bachillerato |
@@ -263,6 +265,41 @@ portarrotulador, que presumiblemente sube y baja la punta.
 - Interés didáctico: cinemática inversa con paso a paso (el BrachioGraph
   es con servos), engranajes y backlash, y arquitectura «el PC piensa,
   el Arduino ejecuta»; y no solo dibuja: también manipula piezas.
+
+### 12. Impresora i3 convertida en plotter — Reven y Brian Low
+
+![Pen plotter attachment para Prusa MK3s](https://media.printables.com/media/prints/63385/images/660567_fa187a5e-0dfb-4440-9ded-f15f6469d8d3/thumbs/cover/1200x630/png/plotter.png)
+
+*Render de Reven, desde su modelo en Printables.*
+
+La impresora que ya tienes, dibujando: un portabolígrafos impreso se
+atornilla al ventilador del extrusor de una Prusa MK3/MK3S y la máquina
+pasa a ser un plotter cartesiano sin desmontar nada y sin dejar de
+imprimir en 3D. No hay servo: el bolígrafo sube y baja con el eje Z, y
+una goma elástica le da la tolerancia que la cama no tiene. Reven
+diseñó módulos intercambiables para varios bolígrafos —incluida una
+pinza sin tornillos que mantiene la alineación para dibujar en varios
+colores— y un calibrador para que la altura de la punta sea siempre la
+misma. El área útil queda en unos 207×172 mm: la cama es de 250×210,
+pero el bolígrafo va desplazado respecto a la boquilla y hay que contar
+con ese offset en el G-code. Brian Low documentó el flujo completo con
+vpype y vpype-gcode, el mismo que usamos en el DIY Machines, con
+scripts y calibración. La misma idea existe para Ender 3 (fraz75,
+Dawn_of_Justize), Anet A8 (jameskite) y Geeetech i3 Pro B con cabezal
+intercambiable completo. Y si la i3 ya no tiene extrusor, como nuestra
+BQ Hephestos XL de base larga (20×30 cm, RAMPS/Mega y Marlin), la
+conversión puede ser permanente: portabolígrafos con muelle en el
+carro, G-code sin temperaturas y a dibujar en A4 holgado.
+
+- Portabolígrafos: https://www.printables.com/model/63385-pen-plotter-attachment-for-prusa-mk3s
+- Flujo vpype y calibración: https://github.com/brianlow/plotter
+- Variante Ender 3: https://www.thingiverse.com/thing:3892232
+- Interés didáctico: reutilizar una impresora jubilada, G-code con
+  Z-lift frente a servo, offsets de herramienta y calibración de altura;
+  el plotter más barato si la i3 ya está en el taller.
+- A vigilar: hacer home sin el bolígrafo puesto, que cuelga bajo la
+  boquilla y choca con la cama; y confirmar la licencia en la ficha de
+  Printables antes de redistribuir.
 
 ## Cómo seguir el catálogo
 

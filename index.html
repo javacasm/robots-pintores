@@ -37,7 +37,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <header>
 <button id="indice-btn" aria-label="Índice">☰</button>
 <span class="titulo">✏️🤖 Robots pintores</span>
-<span class="version">v0.7.2</span>
+<span class="version">v0.8.0</span>
 <button id="menos" aria-label="Reducir tamaño">A−</button>
 <button id="mas" aria-label="Ampliar tamaño">A+</button>
 <button id="tema" aria-label="Cambiar tema">🌙</button>
@@ -57,13 +57,14 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <a class="n3" href="#9-ductus-daniel-yordanov-milar111">9. Ductus — Daniel Yordanov (milar111)</a>
 <a class="n3" href="#10-arduino-mini-cnc-plotter-daz-projects">10. Arduino mini CNC plotter — DAZ_projects</a>
 <a class="n3" href="#11-scarab-unnecessary-engineering">11. Scarab — unnecessary_engineering</a>
+<a class="n3" href="#12-impresora-i3-convertida-en-plotter-reven-y-brian-low">12. Impresora i3 convertida en plotter — Reven y Brian Low</a>
 <a class="n2" href="#como-seguir-el-catalogo">Cómo seguir el catálogo</a>
 <a class="n2" href="#licencia-y-creditos">Licencia y créditos</a></nav>
 <main>
 <h1>Catálogo de robots pintores y escribientes</h1>
 <p>Diez diseños que dibujan o escriben con bolígrafo, con crédito y enlace a cada creador.
 <a href="https://github.com/javacasm/robots-pintores">Repositorio en GitHub</a></p>
-<p>Fecha: 27/12/2026. Pequeño catálogo de diseños de robots que dibujan o escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar. Precios y licencias según la fuente citada en cada ficha; confirmar antes de comprar o redistribuir.</p>
+<p>Fecha: 29/12/2026. Pequeño catálogo de diseños de robots que dibujan o escriben con bolígrafo/rotulador, pensado para aula y taller: qué es cada uno, cómo se mueve, qué cuesta montarlo y para qué sirve enseñar. Precios y licencias según la fuente citada en cada ficha; confirmar antes de comprar o redistribuir.</p>
 <h2 id="resumen">Resumen</h2>
 <div class="tabla"><table>
 <tr><th>Robot</th><th>Tipo</th><th>Cerebro</th><th>Motores</th><th>Área</th><th>Coste orientativo</th><th>Ideal para</th></tr>
@@ -78,6 +79,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <tr><td>Arduino mini CNC plotter (DAZ_projects)</td><td>Mini cartesiano imprimible</td><td>Arduino + GRBL</td><td>Paso a paso pequeños</td><td>Raíles de 200 mm</td><td>Muy bajo, 7 STL CC BY</td><td>El clásico de YouTube, origen del Pico Plotter</td></tr>
 <tr><td>AxiDraw / NextDraw (Evil Mad Scientist / Bantam)</td><td>Comercial, cabezal extensible</td><td>Placa propia, extensión de Inkscape</td><td>2× paso a paso + servo</td><td>300×218 mm (V3)</td><td>Varios cientos de €</td><td>Referencia comercial de precisión</td></tr>
 <tr><td>Scarab (unnecessary_engineering)</td><td>Brazo SCARA impreso en 3D</td><td>Arduino + PC/navegador (cinemática inversa en el PC)</td><td>Paso a paso, reducción 1:8 + electroimán</td><td>Sobremesa, no publicado</td><td>Sin precio: Kickstarter en pre-lanzamiento</td><td>SCARA que dibuja, clasifica y juega</td></tr>
+<tr><td>Impresora i3 convertida (Reven / Brian Low)</td><td>Portabolígrafos en una i3</td><td>La electrónica de la impresora (Marlin)</td><td>Los de la impresora, Z-lift sin servo</td><td>~207×172 mm en MK3S; ~200×290 en Hephestos XL</td><td>Solo imprimir el soporte</td><td>Reutilizar una i3 jubilada o sin extrusor</td></tr>
 </table></div>
 <h2 id="comparativa-de-caracteristicas-y-dificultad">Comparativa de características y dificultad</h2>
 <p>Dificultad estimada por nosotros de 1 (una tarde, sin experiencia) a 5 (proyecto serio de taller), pensando en montarlo desde cero con impresora 3D disponible. Precisión y velocidad son orientativas según cada diseño, no medidas nuestras.</p>
@@ -85,6 +87,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <tr><th>Robot</th><th>Impresión 3D</th><th>Electrónica</th><th>Software</th><th>Precisión</th><th>Velocidad</th><th>Dificultad</th><th>Tiempo estimado</th><th>Nivel</th></tr>
 <tr><td>BrachioGraph</td><td>No hace falta</td><td>3 servos a la Pi</td><td>Python, listo</td><td>Baja, trazo tembloroso</td><td>Media</td><td>1/5</td><td>~1 h</td><td>Primaria en adelante</td></tr>
 <tr><td>BurgerBot V2</td><td>Carcasa completa</td><td>Pico W, motores de ruedas</td><td>MicroPython LOGO</td><td>Baja, depende del suelo</td><td>Lenta</td><td>2/5</td><td>Una tarde</td><td>Primaria/secundaria</td></tr>
+<tr><td>Impresora i3 convertida</td><td>Solo el portabolígrafos</td><td>La de la impresora</td><td>vpype + vpype-gcode, Z-lift</td><td>Buena, la de la impresora</td><td>Media (eje Z lento al subir/bajar)</td><td>2/5</td><td>Una tarde</td><td>Secundaria en adelante</td></tr>
 <tr><td>Plotter vertical HackSpace</td><td>Pocas piezas, sin soportes</td><td>Pico + 2× ULN2003 + servo</td><td>Arduino IDE</td><td>Media-baja, geometría de cables</td><td>Lenta (28BYJ)</td><td>2/5</td><td>Una tarde</td><td>Secundaria</td></tr>
 <tr><td>Arduino mini CNC (DAZ)</td><td>7 STL, raíles 200 mm</td><td>Arduino + drivers</td><td>GRBL + Inkscape</td><td>Media-baja</td><td>Lenta</td><td>3/5</td><td>Un fin de semana</td><td>Secundaria/bachillerato</td></tr>
 <tr><td>Pico Plotter (McAleer)</td><td>Juego completo mini CNC</td><td>Pico + 3× 28BYJ + finales</td><td>MicroPython + CNCjs</td><td>Media-baja, holgura 28BYJ</td><td>Lenta</td><td>3/5</td><td>Un fin de semana</td><td>Secundaria/bachillerato</td></tr>
@@ -194,6 +197,17 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <li>Pick-and-place: <a href="https://www.instagram.com/reel/DhTgrwDqGsc/">https://www.instagram.com/reel/DhTgrwDqGsc/</a></li>
 <li>Interés didáctico: cinemática inversa con paso a paso (el BrachioGraph es con servos), engranajes y backlash, y arquitectura «el PC piensa, el Arduino ejecuta»; y no solo dibuja: también manipula piezas.</li>
 </ul>
+<h3 id="12-impresora-i3-convertida-en-plotter-reven-y-brian-low">12. Impresora i3 convertida en plotter — Reven y Brian Low</h3>
+<p><img src="https://media.printables.com/media/prints/63385/images/660567_fa187a5e-0dfb-4440-9ded-f15f6469d8d3/thumbs/cover/1200x630/png/plotter.png" alt="Pen plotter attachment para Prusa MK3s" loading="lazy"></p>
+<p><em>Render de Reven, desde su modelo en Printables.</em></p>
+<p>La impresora que ya tienes, dibujando: un portabolígrafos impreso se atornilla al ventilador del extrusor de una Prusa MK3/MK3S y la máquina pasa a ser un plotter cartesiano sin desmontar nada y sin dejar de imprimir en 3D. No hay servo: el bolígrafo sube y baja con el eje Z, y una goma elástica le da la tolerancia que la cama no tiene. Reven diseñó módulos intercambiables para varios bolígrafos —incluida una pinza sin tornillos que mantiene la alineación para dibujar en varios colores— y un calibrador para que la altura de la punta sea siempre la misma. El área útil queda en unos 207×172 mm: la cama es de 250×210, pero el bolígrafo va desplazado respecto a la boquilla y hay que contar con ese offset en el G-code. Brian Low documentó el flujo completo con vpype y vpype-gcode, el mismo que usamos en el DIY Machines, con scripts y calibración. La misma idea existe para Ender 3 (fraz75, Dawn_of_Justize), Anet A8 (jameskite) y Geeetech i3 Pro B con cabezal intercambiable completo. Y si la i3 ya no tiene extrusor, como nuestra BQ Hephestos XL de base larga (20×30 cm, RAMPS/Mega y Marlin), la conversión puede ser permanente: portabolígrafos con muelle en el carro, G-code sin temperaturas y a dibujar en A4 holgado.</p>
+<ul>
+<li>Portabolígrafos: <a href="https://www.printables.com/model/63385-pen-plotter-attachment-for-prusa-mk3s">https://www.printables.com/model/63385-pen-plotter-attachment-for-prusa-mk3s</a></li>
+<li>Flujo vpype y calibración: <a href="https://github.com/brianlow/plotter">https://github.com/brianlow/plotter</a></li>
+<li>Variante Ender 3: <a href="https://www.thingiverse.com/thing:3892232">https://www.thingiverse.com/thing:3892232</a></li>
+<li>Interés didáctico: reutilizar una impresora jubilada, G-code con Z-lift frente a servo, offsets de herramienta y calibración de altura; el plotter más barato si la i3 ya está en el taller.</li>
+<li>A vigilar: hacer home sin el bolígrafo puesto, que cuelga bajo la boquilla y choca con la cama; y confirmar la licencia en la ficha de Printables antes de redistribuir.</li>
+</ul>
 <h2 id="como-seguir-el-catalogo">Cómo seguir el catálogo</h2>
 <ul>
 <li>Añadir foto o render verificado de cada uno solo desde la fuente del autor, con su crédito; nada de imágenes generadas sin analizar la mecánica (norma de la casa desde el 26/12/2026).</li>
@@ -204,7 +218,7 @@ footer{text-align:center;padding:1.5rem 1rem;border-top:1px solid var(--borde)}
 <p>El texto de este catálogo es de Jose Antonio Vacas (@javacasm) y se publica con licencia CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">https://creativecommons.org/licenses/by-sa/4.0/deed.es</a></p>
 <p>Cada robot es obra de su creador, citado en su ficha con enlace a la fuente original, y conserva su propia licencia. Este catálogo no redistribuye STL, código ni fotos de los proyectos: enlaza a donde sus autores los publican. Si eres autor de uno de ellos y quieres corregir tu ficha o retirarla, abre un issue.</p>
 </main></div>
-<footer>Texto de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0 · v0.7.2 · 26/12/2026.
+<footer>Texto de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0 · v0.8.0 · 26/12/2026.
 Cada robot conserva la licencia de su creador.</footer>
 <script>
 const raiz=document.documentElement;
